@@ -1,18 +1,20 @@
-How to build on Debian and Ubuntu using these packaging bits:
+# How to build on Debian and Ubuntu using these packaging bits:
 
-# First time create the /var/cache/pbuilder/base.tgz
-# on debian: sudo pbuilder create --distribution ${DISTRO} --mirror ftp://ftp.us.debian.org/debian/ --debootstrapopts "--keyring=/usr/share/keyrings/debian-archive-keyring.gpg"
+## First time create the /var/cache/pbuilder/base.tgz
+on debian: sudo pbuilder create --distribution ${DISTRO} --mirror ftp://ftp.us.debian.org/debian/ --debootstrapopts "--keyring=/usr/share/keyrings/debian-archive-keyring.gpg"
 
 ## Procedure
 
 This isn't quite executable, but real close.
 
 Where SERIES is something like 3.4, VERSION is something like 3.4.1, and RELEASE is something like 2 in a complete package filename like glusterfs-common_3.4.1-2_amd64.deb...
+DISTRO is one of jessie,stretch, buster on Debian; trusty, xenial, zesty, artful, bionic on Ubuntu.
+
 
     SERIES=X.Y
     VERSION=${SERIES}.Z
     RELEASE=N
-    DISTRO={jessie,stretch,buster,trusty,xenial,zesty,artful,bionic,etc.}
+    DISTRO=$distro
     mkdir build packages glusterfs-${VERSION}-${RELEASE}
     cd ~/build
     wget http://download.gluster.org/pub/gluster/glusterfs/${SERIES}/${VERSION}/glusterfs-${VERSION}.tar.gz
@@ -49,5 +51,4 @@ Where SERIES is something like 3.4, VERSION is something like 3.4.1, and RELEASE
     mv build packages glusterfs-${VERSION}-${RELEASE}
 
 ## References
-
 https://wiki.debian.org/SettingUpSignedAptRepositoryWithReprepro
